@@ -110,3 +110,22 @@ Notice that all the lines so far start with a \textit{<} and end with a \textit{
 \begin{concept}{Tags in HTML}
 Tags are the building blocks of HTML.\ They are used to define elements on a web page. Each tag typically consists of an opening tag (e.g., \texttt{<tagname>}) and a closing tag (e.g., \texttt{</tagname>}). The content between the opening and closing tags is what will be displayed on the web page. Some tags, like \texttt{<img>}, are self-closing and do not require a closing tag.\ example: \texttt{<img src="image.jpg" alt="Description">} where \texttt{src} is the source of the image and \texttt{alt} is the alternative text that describes the image. % chktex 18
 \end{concept}
+
+The \texttt{<!DOCTYPE html>} declaration at the beginning of the document tells the browser that this is an HTML5 document. It is important to include this declaration to ensure that the browser renders the page correctly. Do not worry about the technical details of the doctype declaration for now; just remember that it should always be the first line in your HTML document. 
+The \texttt{<html>} tag is next and it wraps around all the content of the web page.
+
+\begin{concept}{Attributes in HTML}
+Attributes provide additional information about HTML elements. They are included within the opening tag and consist of a name and a value. For example, in the \texttt{<html lang="en">} tag, \texttt{lang} is the attribute name and \texttt{"en"} is the attribute value, indicating that the language of the document is English. Attributes can be used to specify various properties of elements, such as their behavior, appearance, or metadata.
+\end{concept}
+Next is the \texttt{<head>} section, which contains metadata about the document, such as the character encoding, viewport settings for responsive design, the title of the page, and links to external resources like CSS files. The \texttt{<body>} section contains the actual content that will be displayed on the web page, including headers, paragraphs, and other elements.
+\begin{lstlisting}[language=html, caption=Snippit of HTML Head]
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First Static Website</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+\end{lstlisting}
+
+In this example, the \texttt{<meta charset="UTF-8">} tag specifies the character encoding for the document, ensuring that it can display a wide range of characters correctly. The \texttt{<meta name="viewport" content="width=device-width, initial-scale=1.0">} tag is crucial for making the website responsive, as it tells the browser how to control the page's dimensions and scaling on different devices. The \texttt{<title>} tag sets the title of the web page, which appears in the browser tab and is important for SEO. Finally, the \texttt{<link rel="stylesheet" href="styles.css">} tag links an external CSS file that will be used to style the web page. Make sure to create a file named \texttt{styles.css} in the same directory as your HTML file and we will cover how to add styles in the coming sections.
+
