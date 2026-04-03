@@ -12,6 +12,10 @@
 \usepackage{fancyhdr}
 \usepackage{listings}
 \usepackage{fancyvrb}
+\usepackage{dirtree}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{makecell}
 
 
 \title{Free Website Guide}
@@ -30,6 +34,14 @@
 
 \definecolor{codebg}{rgb}{0.97,0.97,0.97}
 \definecolor{codeframe}{rgb}{0.2,0.2,0.7}
+
+\lstdefinelanguage{CSS}{
+  morekeywords={color,background,background-color,font-size,font-family,font-weight,font-style,text-align,text-decoration,margin,margin-top,margin-right,margin-bottom,margin-left,padding,padding-top,padding-right,padding-bottom,padding-left,border,border-radius,width,height,max-width,min-width,display,position,top,right,bottom,left,float,clear,overflow,visibility,z-index,flex,grid,align-items,justify-content,gap},
+  sensitive=true,
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+  morestring=[b]'
+}
 
 \lstset{
   language=HTML,
@@ -145,8 +157,8 @@ title=\lstname}
 \newpage
 
 % Main contents
-\input{documents/preface.tex}
-\input{documents/introduction.tex}
+\input{documents/Preface.tex}
+\input{documents/Introduction.tex}
 \input{documents/IntroToWeb.tex}
 
 \end{document}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Example Site 2</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <p class="eyebrow">Free Website Tutorial</p>
+            <h1>Contact</h1>
+            <p class="intro">
+                A third page shows how one stylesheet can support multiple layouts.
+            </p>
+            <nav class="site-nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a class="is-current" href="contact.html">Contact</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="content-section split-layout">
+                <div>
+                    <h2>Get in Touch</h2>
+                    <p>
+                        Static sites do not need a backend just to show contact details.
+                        A page like this can list an email address, social links, or a
+                        call to action for readers.
+                    </p>
+                    <ul class="plain-list">
+                        <li>Email: hello@example.com</li>
+                        <li>Platform: GitHub Pages</li>
+                        <li>Status: Static and fast</li>
+                    </ul>
+                </div>
+                <div class="callout">
+                    <h3>Next Step</h3>
+                    <p>
+                        In a later version, this page could add a form service or more
+                        detailed content without changing the basic layout system.
+                    </p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>Example Contact Form</h2>
+                <form class="contact-form" action="#" method="post">
+                    <div class="form-row">
+                        <label for="name">Name</label>
+                        <input id="name" name="name" type="text" placeholder="Jamie Lee">
+                    </div>
+                    <div class="form-row">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" placeholder="jamie@example.com">
+                    </div>
+                    <div class="form-row">
+                        <label for="topic">Topic</label>
+                        <select id="topic" name="topic">
+                            <option>General Question</option>
+                            <option>Project Feedback</option>
+                            <option>Hosting Help</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Tell us what you are building."></textarea>
+                    </div>
+                    <button class="button" type="submit">Send Message</button>
+                </form>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>Example Site 2 was created for the Free Website Tutorial.</p>
+            <p><a href="index.html">Back to the home page</a></p>
+        </footer>
+    </div>
+</body>
+</html>

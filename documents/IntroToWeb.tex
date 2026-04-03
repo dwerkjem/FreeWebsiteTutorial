@@ -78,7 +78,9 @@ This diagram illustrates the flow of a static website request:
 
 \subsection{Making your First Static Website}
 
-Before you can create your first static website, you need to understand some basic concepts. Below is a simple HTML structure that you can use as a starting point for your static website. This example includes the essential elements of an HTML document, such as the doctype declaration, head section, and body content. I will also provide a brief explanation of each part of the code.
+Before you can create your first static website, you need to understand some basic concepts. Below is a simple HTML structure that you can use as a starting point for your static website. This example includes the essential elements of an HTML document, such as the doctype declaration, head section, and body content. I will also provide a brief explanation of each part of the code. As with the rest of this guide, once a major concept is introduced, it is applied to the real example website so you can see the result in a working project. This first project is named \texttt{example-site1}, and later projects will increase the number by one.
+
+This repository also includes a working version of this lesson in the \texttt{example-site1} folder. You can open \texttt{example-site1/index.html} in a browser and compare it to the snippets in this section.
 
 \begin{lstlisting}[language=html, caption=Basic HTML Structure]
 <!DOCTYPE html>
@@ -92,9 +94,22 @@ Before you can create your first static website, you need to understand some bas
 <body>
     <header>
         <h1>Welcome to My First Static Website</h1>
+        <p>A simple page built with HTML and CSS.</p>
     </header>
     <main>
-        <p>This is a simple static website created using HTML and CSS.</p>
+        <section>
+            <h2>About This Page</h2>
+            <p>This is a simple static website created using HTML and CSS.</p>
+        </section>
+        <section>
+            <h2>What You Will Learn</h2>
+            <ul>
+                <li>How to structure a page with HTML</li>
+                <li>How to connect a CSS file</li>
+                <li>How to publish a static website</li>
+            </ul>
+        </section>
+        <p>Visit <a href="https://github.com">GitHub</a> to learn about hosting your site.</p>
     </main>
     <footer>
         <p>&copy; 2023 My First Static Website</p>
@@ -128,4 +143,190 @@ Next is the \texttt{<head>} section, which contains metadata about the document,
 \end{lstlisting}
 In this example, the \texttt{<meta charset="UTF-8">} tag specifies the character encoding for the document, ensuring that it can display a wide range of characters correctly. The \texttt{<meta name="viewport" content="width=device-width, initial-scale=1.0">} tag is crucial for making the website responsive, as it tells the browser how to control the page's dimensions and scaling on different devices. The \texttt{<title>} tag sets the title of the web page, which appears in the browser tab and is important for SEO.\@ Finally, the \texttt{<link rel="stylesheet" href="styles.css">} tag links an external CSS file that will be used to style the web page. Make sure to create a file named \texttt{styles.css} in the same directory as your HTML file. We will cover how to add styles in the coming sections.
 
+Compared with the earlier minimal version, this example adds a few more common HTML elements so the page feels more like a real website. For example, the line \texttt{<p>A simple page built with HTML and CSS.</p>} adds a short subtitle inside the header. This gives the page a little more context than a title alone.
 
+Inside the main part of the page, the code \texttt{<section>} ... \texttt{</section>} is used twice to split the content into two separate topic areas. Each section also includes a heading such as \texttt{<h2>About This Page</h2>} or \texttt{<h2>What You Will Learn</h2>}. These headings make the page easier to scan and help organize the content into clear parts.
+
+The list is created with the snippet \texttt{<ul>} ... \texttt{<li>How to structure a page with HTML</li>} ... \texttt{</ul>}. The \texttt{<ul>} tag means unordered list, and each \texttt{<li>} tag is one list item. This is useful when you want to show several related points without putting everything into one paragraph.
+
+The line \texttt{<a href="https://github.com">GitHub</a>} creates a clickable link. The \texttt{href} attribute stores the destination, and the text between the opening and closing \texttt{<a>} tags is what the user sees and clicks on.
+
+These additions matter because HTML is not only about showing text on a page. It is also about giving that text meaning and structure. Snippets such as \texttt{<section>}, \texttt{<h2>What You Will Learn</h2>}, \texttt{<ul>}, and \texttt{<a href="https://github.com">GitHub</a>} help both browsers and users understand how the content is organized.
+
+\subsection{CSS}
+
+CSS (Cascading Style Sheets) is used to control the appearance of your web page. It allows you to apply styles to HTML elements, such as colors, fonts, spacing, and layout. CSS can be included in your HTML document in three ways: inline styles, internal stylesheets, and external stylesheets. For this guide, we will focus on using external stylesheets, which is the most common and efficient method for styling websites. After learning this concept, we apply it directly to the example website by adding a \texttt{styles.css} file.
+
+For this example, create a file named \texttt{styles.css} in the same folder as your main HTML file. If your page is saved as \texttt{index.html}, your project folder should look like this:
+
+\dirtree{%
+.1 my-website/.
+.2 index.html.
+.2 styles.css.
+}
+
+In this repository, the real working example is stored like this:
+
+\dirtree{%
+.1 example-site1/.
+.2 index.html.
+.2 styles.css.
+}
+
+This matches the link tag \texttt{<link rel="stylesheet" href="styles.css">}. If you place the CSS file in a different folder, you must update the \texttt{href} path to match that location.
+
+\begin{lstlisting}[language=CSS, caption=Example of CSS Styles]
+/* styles.css */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+header {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 0;
+    text-align: center;
+}
+main {
+    margin: 20px 0;
+}
+footer {
+    background-color: #333;
+    color: white;
+    padding: 10px 0;
+    text-align: center;
+}
+\end{lstlisting}
+
+\subsubsection{Explanation of the CSS}
+This stylesheet applies styles to four parts of the page: \texttt{body}, \texttt{header}, \texttt{main}, and \texttt{footer}. Each selector targets an HTML element with the same name and tells the browser how that part of the page should look.
+
+The \texttt{body} rule sets the default font, background color, text color, and spacing for the entire page. \texttt{font-family: Arial, sans-serif;} tells the browser to use Arial if available, or another sans-serif font if Arial is not installed. \texttt{background-color: \#f0f0f0;} gives the page a light gray background, while \texttt{color: \#333;} makes the text dark gray for easier reading. \texttt{margin: 0;} removes the browser's default outer spacing, and \texttt{padding: 20px;} adds space inside the page so the content does not touch the edges.
+
+The \texttt{header} rule gives the top section a green background, white text, vertical padding, and centered text. The \texttt{main} rule adds space above and below the main content area. The \texttt{footer} rule works much like the header, but uses a dark background color to separate the bottom section from the rest of the page.
+
+One important idea in CSS is that each rule has two parts: a selector and a declaration block. In \texttt{header \{ background-color: \#4CAF50; \}}, the selector is \texttt{header}, and the declaration block contains the property-value pair \texttt{background-color: \#4CAF50;}. This pattern is used throughout CSS.
+
+\subsection{Intermediate Example Website}
+
+Now that you have seen a basic static page, the next example increases the complexity while still using only HTML and CSS. This second project version is stored in the repository as \texttt{example-site2}.
+
+\dirtree{%
+.1 example-site2/.
+.2 index.html.
+.2 about.html.
+.2 contact.html.
+.2 styles.css.
+}
+
+This version adds a navigation bar, multiple HTML pages, a hero section, a card grid, a split two-column section, reusable CSS classes, and a responsive media query. It is still a static site, but it looks much closer to a real small website.
+
+Each page also teaches a different idea:
+\begin{itemize}
+    \item \textbf{Home page:} A landing-page layout with a hero section, cards, and a call-to-action button.
+    \item \textbf{About page:} A definition list that shows how to present terms and explanations in a structured way.
+    \item \textbf{Contact page:} A styled HTML form with labels, inputs, a select box, and a textarea.
+\end{itemize}
+
+\subsubsection{Intermediate HTML Example}
+
+\begin{lstlisting}[language=HTML, caption=Main Structure of example-site2/index.html]
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <p class="eyebrow">Free Website Tutorial</p>
+            <h1>Example Site 2</h1>
+            <p class="intro">
+                A more intermediate static website using only HTML and CSS.
+            </p>
+            <nav class="site-nav">
+                <a class="is-current" href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                ...
+            </section>
+            <section class="content-section">
+                ...
+            </section>
+            <section class="content-section split-layout">
+                ...
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            ...
+        </footer>
+    </div>
+</body>
+\end{lstlisting}
+
+The line \texttt{<div class="page-shell">} wraps the entire visible page. This gives the CSS one main container to control the width and spacing of the site.
+
+The header uses \texttt{<header class="site-header">} to hold the page title, intro text, and navigation. The snippet \texttt{<nav class="site-nav">} contains links to other HTML files, such as \texttt{href="about.html"} and \texttt{href="contact.html"}. This is one of the simplest ways to make a static website multi-page.
+
+Inside \texttt{<main>}, each \texttt{<section>} groups a major part of the page. The home page includes a hero section, a features section with three cards, and a two-column section. The \texttt{about.html} page adds a definition list with \texttt{<dl>}, \texttt{<dt>}, and \texttt{<dd>}. The \texttt{contact.html} page adds a form using \texttt{<form>}, \texttt{<label>}, \texttt{<input>}, \texttt{<select>}, and \texttt{<textarea>}.
+
+The feature cards use repeated \texttt{<article class="card">} elements. Repeating the same HTML pattern makes it easier to apply one shared CSS rule to all cards.
+
+The definition list on the About page teaches a different kind of structured content. A snippet like \texttt{<dt>Reusable class</dt>} followed by \texttt{<dd>... explanation ...</dd>} is useful when you need to define terms, glossaries, or question-and-answer content.
+
+The contact form teaches accessible input markup. A line such as \texttt{<label for="email">Email</label>} is connected to \texttt{<input id="email" ...>}. Matching the \texttt{for} and \texttt{id} values helps users and assistive technologies understand which label belongs to which field.
+
+\subsubsection{Intermediate CSS Example}
+
+\begin{lstlisting}[language=CSS, caption=Key Styles from example-site2/styles.css]
+:root {
+    --page-bg: #f4efe8;
+    --surface: #fffaf5;
+    --text-main: #1f2933;
+    --accent: #b5542f;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+@media (max-width: 800px) {
+    .hero,
+    .split-layout,
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+}
+\end{lstlisting}
+
+The \texttt{:root} block defines custom properties such as \texttt{--surface} and \texttt{--accent}. These work like reusable variables, making it easier to keep colors consistent across the whole site.
+
+The rule \texttt{.hero \{ display: grid; grid-template-columns: 2fr 1fr; \}} creates a two-column layout where the main content area is wider than the side panel. This is one of the biggest steps up from the first example because it introduces layout control instead of only basic colors and spacing.
+
+The \texttt{.card-grid} rule uses CSS Grid again, but this time for three equal cards. Each \texttt{<article class="card">} inside that grid becomes one column. This is a common pattern for features, pricing blocks, or article previews.
+
+The selector \texttt{.site-nav a.is-current} highlights the current page in the navigation. This is a common multi-page pattern because it helps users understand where they are in the site.
+
+The About page introduces the selector \texttt{.definition-list}. This styles the \texttt{<dl>} block so each term-and-description pair appears in its own framed container. That teaches how CSS can improve readability for reference-style content.
+
+The Contact page introduces the selectors \texttt{.contact-form} and \texttt{.form-row}. These rules style form controls consistently and add spacing between labels and fields. This teaches how to make plain HTML forms look organized without using JavaScript or a framework.
+
+The \texttt{@media (max-width: 800px)} section makes the page responsive. When the screen becomes narrower, the multi-column layouts switch to a single column. That keeps the site readable on tablets and phones without changing the HTML.
+
+\subsubsection{How the Pieces Work Together}
+
+In \texttt{example-site2/index.html}, \texttt{example-site2/about.html}, and \texttt{example-site2/contact.html}, the class name \texttt{class="site-header"} connects directly to the CSS rule \texttt{.site-header \{ ... \}}. The same pattern is used for \texttt{class="hero"}, \texttt{class="card-grid"}, \texttt{class="card"}, \texttt{class="definition-list"}, \texttt{class="contact-form"}, and \texttt{class="site-footer"}. HTML provides the structure and class names, while CSS uses those class names to style and position the content.
+
+This is the main shift from a beginner page to a more intermediate one. Instead of styling only element names such as \texttt{header} and \texttt{footer}, this example introduces reusable classes, layout systems, shared styling across multiple pages, and different content patterns for different goals. That approach scales better as your site grows.
